@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية رأس السنة</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #1b1026, #3a1638);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 28px 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 14px;
+      border: none;
+      padding: 13px 15px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    input {
+      background: rgba(255, 255, 255, 0.94);
+      color: #1b1026;
+      text-align: center;
+      direction: ltr;
+    }
+    button {
+      background: #ff4d8d;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+    .counter {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0 8px;
+    }
+    .box {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 14px;
+      padding: 10px 6px;
+    }
+    .box strong { display: block; font-size: 20px; }
+    .note {
+      line-height: 1.95;
+      margin: 16px 0;
+      color: #ffe6f0;
+      font-size: 15.5px;
+      white-space: pre-line;
+      text-align: right;
+    }
+    .error { color: #ff9bb8; font-size: 14px; margin-top: 8px; }
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .small-btn {
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      padding: 9px 12px;
+      margin-top: 0;
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
+  <div class="card" id="lockScreen">
+    <h2>ظرف صغير ليكِ ✉️</h2>
+    <p>اكتبي الباسورد عشان تفتحي الهدية</p>
+    <input type="password" id="passInput" placeholder="اكتبي الباسورد هنا" />
+    <button onclick="unlock()">افتحي الهدية</button>
+    <div class="error" id="errMsg"></div>
+  </div>
+
+  <div class="card hidden" id="giftScreen">
+    <h2>كل سنة وإنتي معايا 👫🏼💗💗</h2>
+
+    <div class="counter">
+      <div class="box"><strong id="days">0</strong><span>أيام</span></div>
+      <div class="box"><strong id="hours">0</strong><span>ساعات</span></div>
+      <div class="box"><strong id="minutes">0</strong><span>دقائق</span></div>
+      <div class="box"><strong id="seconds">0</strong><span>ثواني</span></div>
+    </div>
+
+    <div class="note" id="typewriter"></div>
+
+    <div class="controls">
+      <button class="small-btn" onclick="toggleMusic()" id="musicBtn">إيقاف الأغنية ⏸️</button>
+      <button class="small-btn" onclick="showFullMessage()">إظهار الكلام كامل</button>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_PASS = "for myy rohhh alpyyy";
+    const START_DATE = new Date("2026-01-01T00:00:00");
+    const MESSAGE = `ي روحي طبعا السنه عدت بسرعه وراحت ايوه ساعات كنا بنزعل من بعض وننكد ع بعض بس عايز اقولك ي قلبي ان كل مره زعلتك مني كنت بعاتب نفسي بالمره الف وميبقاش هاين عليا ازعلك لان عمري مقصدت ازعلك حتي لو بكلمه بس انشاء الله السنه الجديده تبقا احسن ونا الحاجه الي بتزعلك مني هشتغل عليها ي قلبي .
+احب اقولك بقاا من الاخرر انا بمووت فيكي 🙃🤎لان انا كل مره ببقا معاكي بحس نفسي ف عالم نفسي مطلعش منو ابدا 😍وبجد اناا لو حظي طول حياتي كلها خلص ف ان انتي تبقي معايا ف انا مكتفي بيكي طول حياتي 🫶🏻 كفايه انك معايا ي نوررر عيني ✨وعايزك تعرفي انك مش بس حبيبتي دنتي كل حاجه في حياتي💗بجد انتي هديه وعوض ربنا ليااا جاتيلي ف وقت كنت محتاجك في 😍 وفعلا اختارت صح ي اعظم اختيار واعظم انتصار حققتو ف حياتي 💘بحبكككك وهفضل احبكككك لاخر يوومم في عمرييي 💞وعايزك تعرفي انك من احلي الحاجات الي ف حياتي الي بقت جزء من قلبي 🫶🏻وانتي بالنسبه ليا حبيبتي وبنوتيي وكل حاجه بحبككك 😍ربنااا ي قدرنييي واقدر اسعدكك واكون سنددد ليكييي ي بنوتيي 🫶🏻🫶🏻كده كده والله لو كتبت قد دي مرتين عمري مهديكي حقكك ومدا حبي ليكي الي عمرووو ميخلص ولا يتوصف بس بجدد الكلام كلو من قلبيي ليكي ودا وصف لي مقدار حبي ليكي و ف النهايه احب اقولك كل سنه ونتي معايا ونور عيني واحلي اختيار وكل حاجه كل سنه ونتي معايااا👫🏼💗💗`;
+
+    let typeTimer = null;
+
+    function unlock() {
+      const val = document.getElementById("passInput").value.trim();
+      if (val === SECRET_PASS) {
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("giftScreen").classList.remove("hidden");
+        playMusic();
+        startTypewriter();
+        updateCounter();
+        setInterval(updateCounter, 1000);
+      } else {
+        document.getElementById("errMsg").textContent = "الباسورد مش مظبوط، اتأكدي من الحروف والمسافات";
+      }
+    }
+
+    function playMusic() {
+      const audio = document.getElementById("bgMusic");
+      audio.play().then(() => {
+        document.getElementById("musicBtn").textContent = "إيقاف الأغنية ⏸️";
+      }).catch(() => {
+        document.getElementById("musicBtn").textContent = "تشغيل الأغنية ▶️";
+      });
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById("bgMusic");
+      const btn = document.getElementById("musicBtn");
+      if (audio.paused) {
+        audio.play();
+        btn.textContent = "إيقاف الأغنية ⏸️";
+      } else {
+        audio.pause();
+        btn.textContent = "تشغيل الأغنية ▶️";
+      }
+    }
+
+    function startTypewriter() {
+      const el = document.getElementById("typewriter");
+      let i = 0;
+      el.textContent = "";
+      clearInterval(typeTimer);
+      typeTimer = setInterval(() => {
+        el.textContent += MESSAGE[i];
+        i++;
+        if (i >= MESSAGE.length) clearInterval(typeTimer);
+      }, 28);
+    }
+
+    function showFullMessage() {
+      clearInterval(typeTimer);
+      document.getElementById("typewriter").textContent = MESSAGE;
+    }
+
+    function updateCounter() {
+      const diff = Math.max(0, Date.now() - START_DATE.getTime());
+      document.getElementById("days").textContent = Math.floor(diff / 86400000);
+      document.getElementById("hours").textContent = Math.floor((diff / 3600000) % 24);
+      document.getElementById("minutes").textContent = Math.floor((diff / 60000) % 60);
+      document.getElementById("seconds").textContent = Math.floor((diff / 1000) % 60);
+    }
+  </script>
+</body>
+</html>
